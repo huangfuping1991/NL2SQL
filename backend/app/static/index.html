@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NL2SQL Agent Learning Demo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>NL2SQL Agent Learning Demo</h1>
+          <p>用 trace 看懂：模型负责决策，工具负责事实，程序负责安全边界。</p>
+        </div>
+        <div id="health" class="health">检查后端中</div>
+      </header>
+
+      <nav class="tabs">
+        <button data-tab="direct" class="active">Direct LLM</button>
+        <button data-tab="migration">Migration Agent</button>
+        <button data-tab="data">Data Agent</button>
+      </nav>
+
+      <section id="direct" class="workspace">
+        <div class="inputPanel">
+          <h2>Oracle SQL / DDL</h2>
+          <textarea id="directInput"></textarea>
+          <button class="run" id="directRun">运行</button>
+        </div>
+        <div class="panel">
+          <h2>直接模型输出</h2>
+          <pre id="directOutput">点击运行后，观察没有工具校验的模型输出。</pre>
+        </div>
+      </section>
+
+      <section id="migration" class="workspace hidden">
+        <div class="inputPanel">
+          <h2>迁移任务输入</h2>
+          <textarea id="migrationInput"></textarea>
+          <button class="run" id="migrationRun">运行 Migration Agent</button>
+        </div>
+        <div class="panel">
+          <h2>Agent Trace Viewer</h2>
+          <div id="migrationTrace" class="placeholder">点击运行后，查看 Agent 如何分类、查元数据、校验、执行并收敛。</div>
+        </div>
+      </section>
+
+      <section id="data" class="workspace hidden">
+        <div class="inputPanel">
+          <h2>Data Agent</h2>
+          <div class="fieldGrid">
+            <label>系统<select id="systemSelect"></select></label>
+            <label>Schema<select id="schemaSelect"></select></label>
+            <label>表<select id="tableSelect"></select></label>
+          </div>
+          <textarea id="questionInput"></textarea>
+          <button class="run" id="dataRun">运行 Data Agent</button>
+        </div>
+        <div class="panel">
+          <h2>Agent Trace Viewer</h2>
+          <div id="dataTrace" class="placeholder">选择表并提问，观察 Agent 如何用当前表元数据约束 SQL 生成。</div>
+        </div>
+      </section>
+    </main>
+    <script src="/static/main.js"></script>
+  </body>
+</html>
